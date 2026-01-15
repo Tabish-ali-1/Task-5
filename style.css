@@ -1,0 +1,404 @@
+:root {
+  color-scheme: light;
+
+  --bg: #0b1220;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-strong: rgba(255, 255, 255, 0.1);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.7);
+  --border: rgba(255, 255, 255, 0.12);
+
+  --brand: #7c3aed;
+  --brand-2: #22c55e;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+
+  --radius: 16px;
+  --ring: 0 0 0 4px rgba(124, 58, 237, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji";
+  line-height: 1.5;
+  background:
+    radial-gradient(1000px 700px at 20% 0%, rgba(124, 58, 237, 0.45), transparent 55%),
+    radial-gradient(900px 700px at 90% 15%, rgba(34, 197, 94, 0.25), transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 48px 16px;
+}
+
+.pricing {
+  width: min(1100px, 100%);
+}
+
+.pricing__header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.pricing__title {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.02em;
+}
+
+.pricing__subtitle {
+  margin: 10px auto 0;
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.pricing__toolbar {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.pricing__hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Toggle (button for accessibility + keyboard) */
+.toggle {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.toggle:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.toggle:active {
+  transform: translateY(1px);
+}
+
+.toggle__label {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  opacity: 0.75;
+  transition: opacity 150ms ease;
+}
+
+.toggle__track {
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.toggle__thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7));
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 180ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+[data-billing="monthly"] .toggle [data-toggle-label-monthly],
+[data-billing="yearly"] .toggle [data-toggle-label-yearly] {
+  opacity: 1;
+}
+
+[data-billing="yearly"] .toggle__thumb {
+  transform: translate(18px, -50%);
+}
+
+/* Plans */
+.pricing__grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .pricing__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+}
+
+.plan {
+  margin: 0;
+}
+
+.plan__card {
+  height: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--panel), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.plan__card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.plan__card:focus-within {
+  box-shadow: var(--shadow), var(--ring);
+}
+
+.plan__header {
+  display: grid;
+  gap: 6px;
+}
+
+.plan__title {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.plan__tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.plan__price {
+  margin: 10px 0 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.plan__currency {
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.plan__amount {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.plan__period {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.plan__features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  color: var(--text);
+}
+
+.plan__features li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.plan__features li::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 62%),
+    linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(124, 58, 237, 0.8));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.plan__cta {
+  margin-top: 2px;
+}
+
+/* Buttons (with visible focus + subtle ripple-ish highlight) */
+.btn {
+  --btn-bg: rgba(255, 255, 255, 0.08);
+  --btn-border: rgba(255, 255, 255, 0.18);
+  --btn-text: var(--text);
+
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.22), transparent 45%);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.btn:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.btn:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.btn--primary {
+  --btn-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(34, 197, 94, 0.85));
+  --btn-border: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.btn--secondary {
+  --btn-bg: rgba(255, 255, 255, 0.06);
+}
+
+/* Popular highlight */
+.plan--popular .plan__card {
+  border-color: rgba(124, 58, 237, 0.45);
+  background:
+    radial-gradient(600px 220px at 50% -10%, rgba(124, 58, 237, 0.28), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+}
+
+.plan__badge {
+  margin: 0 0 4px;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: rgba(124, 58, 237, 0.25);
+  border: 1px solid rgba(124, 58, 237, 0.45);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Price flip animation hook */
+.plan__amount.is-animating {
+  animation: price-pop 280ms ease;
+}
+
+@keyframes price-pop {
+  0% {
+    transform: translateY(2px) scale(0.98);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .plan__card,
+  .btn,
+  .btn::after,
+  .toggle,
+  .toggle__thumb,
+  .toggle__label {
+    transition: none !important;
+  }
+
+  .plan__card:hover {
+    transform: none;
+  }
+
+  .plan__amount.is-animating {
+    animation: none;
+  }
+}
+
+

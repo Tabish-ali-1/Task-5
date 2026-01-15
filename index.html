@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive Pricing Table</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="pricing" aria-labelledby="pricing-title">
+        <header class="pricing__header">
+          <h1 class="pricing__title" id="pricing-title">Pricing</h1>
+          <p class="pricing__subtitle">
+            Choose a plan that fits your team. Switch monthly/yearly billing anytime.
+          </p>
+        </header>
+
+        <div class="pricing__toolbar" role="group" aria-label="Billing period">
+          <button
+            class="toggle"
+            type="button"
+            data-pricing-toggle
+            aria-pressed="false"
+            aria-label="Toggle yearly billing"
+          >
+            <span class="toggle__label" data-toggle-label-monthly>Monthly</span>
+            <span class="toggle__track" aria-hidden="true">
+              <span class="toggle__thumb"></span>
+            </span>
+            <span class="toggle__label" data-toggle-label-yearly>Yearly</span>
+          </button>
+          <p class="pricing__hint" id="pricing-hint">Save up to 20% with yearly billing.</p>
+        </div>
+
+        <ul class="pricing__grid" role="list">
+          <li class="plan" data-plan="basic">
+            <article class="plan__card" aria-labelledby="plan-basic-title">
+              <header class="plan__header">
+                <h2 class="plan__title" id="plan-basic-title">Basic</h2>
+                <p class="plan__tagline">For personal projects and prototypes.</p>
+                <p class="plan__price" aria-live="polite">
+                  <span class="plan__currency" aria-hidden="true">$</span>
+                  <span
+                    class="plan__amount"
+                    data-price
+                    data-price-monthly="12"
+                    data-price-yearly="120"
+                  >
+                    12
+                  </span>
+                  <span class="plan__period" data-price-suffix>/mo</span>
+                </p>
+              </header>
+
+              <ul class="plan__features" role="list">
+                <li>Up to 3 projects</li>
+                <li>Email support</li>
+                <li>Community templates</li>
+                <li>Basic analytics</li>
+              </ul>
+
+              <div class="plan__cta">
+                <a class="btn btn--secondary" href="#" aria-describedby="plan-basic-title">
+                  Get Basic
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="plan plan--popular" data-plan="pro">
+            <article class="plan__card" aria-labelledby="plan-pro-title">
+              <header class="plan__header">
+                <p class="plan__badge" aria-label="Most popular plan">Most popular</p>
+                <h2 class="plan__title" id="plan-pro-title">Pro</h2>
+                <p class="plan__tagline">For growing teams shipping weekly.</p>
+                <p class="plan__price" aria-live="polite">
+                  <span class="plan__currency" aria-hidden="true">$</span>
+                  <span
+                    class="plan__amount"
+                    data-price
+                    data-price-monthly="24"
+                    data-price-yearly="240"
+                  >
+                    24
+                  </span>
+                  <span class="plan__period" data-price-suffix>/mo</span>
+                </p>
+              </header>
+
+              <ul class="plan__features" role="list">
+                <li>Unlimited projects</li>
+                <li>Priority email support</li>
+                <li>Team collaboration</li>
+                <li>Advanced analytics</li>
+                <li>Custom domains</li>
+              </ul>
+
+              <div class="plan__cta">
+                <a class="btn btn--primary" href="#" aria-describedby="plan-pro-title">
+                  Start Pro
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li class="plan" data-plan="enterprise">
+            <article class="plan__card" aria-labelledby="plan-ent-title">
+              <header class="plan__header">
+                <h2 class="plan__title" id="plan-ent-title">Enterprise</h2>
+                <p class="plan__tagline">For orgs that need scale and controls.</p>
+                <p class="plan__price" aria-live="polite">
+                  <span class="plan__currency" aria-hidden="true">$</span>
+                  <span
+                    class="plan__amount"
+                    data-price
+                    data-price-monthly="64"
+                    data-price-yearly="640"
+                  >
+                    64
+                  </span>
+                  <span class="plan__period" data-price-suffix>/mo</span>
+                </p>
+              </header>
+
+              <ul class="plan__features" role="list">
+                <li>Single sign-on (SSO)</li>
+                <li>Audit logs</li>
+                <li>Dedicated success manager</li>
+                <li>99.9% uptime SLA</li>
+                <li>Custom contracts</li>
+              </ul>
+
+              <div class="plan__cta">
+                <a class="btn btn--secondary" href="#" aria-describedby="plan-ent-title">
+                  Contact sales
+                </a>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="./pricing.js" defer></script>
+  </body>
+</html>
+
+
